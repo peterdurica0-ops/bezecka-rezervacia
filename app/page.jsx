@@ -50,7 +50,7 @@ export default function Page() {
 
   const loadFree = useCallback(async () => {
     try {
-      const r = await fetch("/api/slots", { cache: "no-store" });
+      const r = await fetch("/api/slots?t=" + Date.now(), { cache: "no-store" });
       const j = await r.json();
       if (r.ok) setFreeSlots(j.slots || []);
     } catch {}
