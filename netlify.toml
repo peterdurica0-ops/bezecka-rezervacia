@@ -1,0 +1,11 @@
+[build]
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "20"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+# Oficiálny Netlify runtime pre Next.js – zabezpečí, že API routes
+# (rezervácie, správa termínov) bežia ako serverless funkcie.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
