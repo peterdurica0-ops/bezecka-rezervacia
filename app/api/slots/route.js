@@ -1,9 +1,13 @@
 import { getAdmin } from "@/lib/supabaseAdmin";
 
 export const dynamic = "force-dynamic";
+export const revalidate = 0;
+export const fetchCache = "force-no-store";
 
-// Verejné: vráti iba VOĽNÉ nadchádzajúce termíny a len nekritické stĺpce.
-// Zámerne nevraciame meno/kontakt klientov – tie ostávajú súkromné.
+const NO_STORE = {
+  "Cache-Control": "no-store, no-cache, must-revalidate, max-age=0",
+};
+
 export async function GET() {
   try {
     const supabase = getAdmin();
@@ -16,9 +20,10 @@ export async function GET() {
       .order("date", { ascending: true })
       .order("time", { ascending: true });
 
-    if (error) return Response.json({ error: error.message }, { status: 500 });
-    return Response.json({ slots: data || [] });
+    if (error)
+      return Response.json({ error: error.message }, { status: 500, headers: NO_STORE });
+    return Response.json({ slots: data || [] }, { headers: NO_STORE });
   } catch (e) {
-    return Response.json({ error: e.message }, { status: 500 });
+    return Response.json({ error: e.message }, { status: 500, headers: NO_STORE });
   }
 }
